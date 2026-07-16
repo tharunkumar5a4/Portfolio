@@ -12,7 +12,7 @@ const projectsList = [
     title: 'AI Crop Vision',
     type: 'Deep Learning / Agritech',
     desc: 'An AI-powered web platform designed to detect crop diseases from uploaded leaf images. Built using deep learning models, it classifies leaf symptoms and provides treatment recommendations, helping farmers make informed agricultural decisions.',
-    techs: ['Python', 'TensorFlow/Keras', 'Flask', 'React', 'MySQL', 'TailwindCSS'],
+    techs: ['Python', 'TensorFlow/Keras', 'Flask', 'MySQL', 'TailwindCSS'],
     github: 'https://github.com',
     demoUrl: '#',
     hasWidget: false,
@@ -34,7 +34,7 @@ const projectsList = [
     title: 'Interactive Digital Clock Hub',
     type: 'Frontend Utility Widget',
     desc: 'A modern, beautiful glassmorphism dashboard that features a live high-precision clock, an interactive alarm system with popups, and a fully functional stopwatch with lap splits. Experience it live below!',
-    techs: ['React', 'CSS Modules', 'Lucide Icons', 'HTML5', 'Framer Motion'],
+    techs: ['JavaScript', 'CSS Modules', 'Lucide Icons', 'HTML5', 'Framer Motion'],
     github: 'https://github.com',
     demoUrl: 'live',
     hasWidget: true,
@@ -46,7 +46,7 @@ const projectsList = [
     title: 'Smart Tic Tac Toe',
     type: 'Game Engineering / AI',
     desc: 'An interactive Tic Tac Toe game featuring classic two-player local matches and a single-player mode against a smart CPU bot. The bot is powered by minimax-based defensive heuristics that block immediate threats.',
-    techs: ['React', 'Vanilla CSS', 'Framer Motion', 'State Management'],
+    techs: ['JavaScript', 'Vanilla CSS', 'Framer Motion', 'State Management'],
     github: 'https://github.com',
     demoUrl: 'live',
     hasWidget: true,
@@ -175,7 +175,7 @@ const Projects = () => {
               </div>
 
               <div className="widget-modal-footer">
-                <span className="footer-notes">Built with React State & Custom CSS Variables</span>
+                <span className="footer-notes">Built with Vanilla JS Logic & Custom CSS Variables</span>
               </div>
             </motion.div>
           </motion.div>

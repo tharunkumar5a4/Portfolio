@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ArrowDown, Mail, Download } from 'lucide-react';
 import { Github, Linkedin } from '../components/BrandIcons';
 import TypingEffect from '../components/TypingEffect';
-import profileImg from '../assets/profile.png';
 
 const Hero = () => {
   const handleScrollToContact = (e) => {
@@ -69,20 +68,42 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* Right Column - Profile Image Frame */}
+        {/* Right Column - Code Mockup Terminal */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="hero-image-container"
         >
-          <div className="image-frame-glow" />
-          <div className="image-frame glass-panel">
-            <img
-              src={profileImg}
-              alt="S Tharun Kumar - Java Backend Developer"
-              className="hero-profile-img"
-            />
+          <div className="image-frame-glow" style={{ borderRadius: 'var(--radius-md)' }} />
+          <div className="code-terminal-frame glass-panel">
+            <div className="terminal-header">
+              <span className="dot dot-red"></span>
+              <span className="dot dot-yellow"></span>
+              <span className="dot dot-green"></span>
+              <span className="terminal-title">Developer.java</span>
+            </div>
+            <div className="terminal-body">
+              <span className="t-keyword">public class</span> <span className="t-class">Developer</span> &#123;
+              <br />
+              &nbsp;&nbsp;<span className="t-keyword">private String</span> name = <span className="t-string">"S Tharun Kumar"</span>;
+              <br />
+              &nbsp;&nbsp;<span className="t-keyword">private String</span> role = <span className="t-string">"Backend Developer"</span>;
+              <br />
+              &nbsp;&nbsp;<span className="t-keyword">private String[]</span> stack = &#123;
+              <br />
+              &nbsp;&nbsp;&nbsp;&nbsp;<span className="t-string">"Java"</span>, <span className="t-string">"Spring Boot"</span>, <span className="t-string">"MySQL"</span>, <span className="t-string">"Cloud"</span>
+              <br />
+              &nbsp;&nbsp;&#125;;
+              <br />
+              &nbsp;&nbsp;<span className="t-keyword">public void</span> <span className="t-method">code</span>() &#123;
+              <br />
+              &nbsp;&nbsp;&nbsp;&nbsp;<span className="t-type">System</span>.<span className="t-out">out</span>.println(<span className="t-string">"Scale systems!"</span>);
+              <br />
+              &nbsp;&nbsp;&#125;
+              <br />
+              &#125;
+            </div>
           </div>
         </motion.div>
       </div>
@@ -217,7 +238,7 @@ const Hero = () => {
           box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
         }
 
-        /* Image styling */
+        /* Terminal Card Styling */
         .hero-image-container {
           position: relative;
           display: flex;
@@ -229,52 +250,88 @@ const Hero = () => {
           position: absolute;
           width: 100%;
           height: 100%;
-          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
           background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
           filter: blur(24px);
-          opacity: 0.4;
-          animation: blob-morph 8s infinite alternate ease-in-out;
+          opacity: 0.35;
         }
 
-        .image-frame {
-          position: relative;
-          padding: 10px;
-          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        .code-terminal-frame {
+          width: 380px;
+          height: 280px;
+          border-radius: var(--radius-md);
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: flex-start;
+          padding: 0;
           overflow: hidden;
-          width: 320px;
-          height: 320px;
+          background: rgba(11, 15, 25, 0.85);
+          border: 1px solid var(--glass-border);
+          box-shadow: var(--shadow-lg);
+          font-family: 'Courier New', Courier, monospace;
+          font-size: 0.8rem;
+          color: #a7f3d0; /* Soft green code */
+          text-align: left;
+        }
+
+        :root.light .code-terminal-frame {
+          background: rgba(255, 255, 255, 0.9);
+          color: #065f46;
+        }
+
+        .terminal-header {
+          background: rgba(20, 27, 48, 0.5);
+          padding: 10px 16px;
           display: flex;
           align-items: center;
-          justify-content: center;
-          animation: blob-morph 8s infinite alternate ease-in-out;
-          border: 2px solid var(--glass-border);
-          box-shadow: var(--shadow-lg);
+          gap: 6px;
+          border-bottom: 1px solid var(--glass-border);
         }
+
+        .terminal-title {
+          margin-left: auto;
+          font-size: 0.75rem;
+          color: var(--text-muted);
+          font-weight: 600;
+        }
+
+        .terminal-body {
+          padding: 16px 20px;
+          line-height: 1.6;
+          overflow-y: auto;
+        }
+
+        .dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #eab308; }
+        .dot-green { background: #22c55e; }
+
+        /* Code syntax highlighting */
+        .t-keyword { color: #f472b6; font-weight: 600; }
+        .t-class { color: #60a5fa; font-weight: 600; }
+        .t-method { color: #fbbf24; }
+        .t-string { color: #34d399; }
+        .t-type { color: #38bdf8; }
+        .t-out { color: #a78bfa; }
+
+        :root.light .t-keyword { color: #d01760; }
+        :root.light .t-class { color: #0250c5; }
+        :root.light .t-method { color: #b45309; }
+        :root.light .t-string { color: #047857; }
+        :root.light .t-type { color: #0369a1; }
+        :root.light .t-out { color: #6d28d9; }
 
         @media (max-width: 576px) {
-          .image-frame {
-            width: 260px;
-            height: 260px;
-          }
-        }
-
-        .hero-profile-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-          animation: blob-morph 8s infinite alternate ease-in-out;
-        }
-
-        @keyframes blob-morph {
-          0% {
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-          }
-          50% {
-            border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
-          }
-          100% {
-            border-radius: 60% 40% 60% 40% / 40% 50% 50% 60%;
+          .code-terminal-frame {
+            width: 300px;
+            height: 240px;
+            font-size: 0.7rem;
           }
         }
 

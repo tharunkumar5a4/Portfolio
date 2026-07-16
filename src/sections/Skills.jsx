@@ -1,36 +1,35 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '../components/SectionHeader';
-import { Code2, Database, Layers, Cloud, GitBranch, Binary, Globe, FileCode, CheckCircle2 } from 'lucide-react';
+import { Code2, Database, Layers, CheckCircle2 } from 'lucide-react';
 
 const skillCategories = [
   {
     title: 'Backend & Core Systems',
     icon: <Code2 size={22} className="cat-icon" />,
     skills: [
-      { name: 'Java', level: '90%', desc: 'OOPs, Collections, Multithreading' },
-      { name: 'Spring Boot', level: '85%', desc: 'REST APIs, MVC, Security' },
-      { name: 'Data Structures & Algorithms', level: '80%', desc: 'Problem Solving, Sorting, Trees' },
-      { name: 'JDBC', level: '80%', desc: 'DB connection management' },
+      { name: 'Java', desc: 'OOPs, Collections Framework, Multithreading' },
+      { name: 'Spring Boot', desc: 'REST APIs, MVC Design, Security Modules' },
+      { name: 'Data Structures & Algorithms', desc: 'Problem Solving, Sorting, Trees, Graphs' },
+      { name: 'JDBC', desc: 'Database connection & transaction management' },
     ],
   },
   {
     title: 'Databases & Cloud',
     icon: <Database size={22} className="cat-icon" />,
     skills: [
-      { name: 'MySQL', level: '85%', desc: 'Relational design, Joins, Triggers' },
-      { name: 'SQL', level: '85%', desc: 'Queries optimization, Indexing' },
-      { name: 'Cloud Computing', level: '70%', desc: 'AWS basics, Virtualization' },
+      { name: 'MySQL', desc: 'Relational schema design, Joins, Triggers, Views' },
+      { name: 'SQL', desc: 'Queries optimization, Indexing mechanisms' },
+      { name: 'Cloud Computing', desc: 'AWS basics, Virtualization, Cloud storage infrastructure' },
     ],
   },
   {
     title: 'Frontend & Version Control',
     icon: <Layers size={22} className="cat-icon" />,
     skills: [
-      { name: 'React', level: '75%', desc: 'Hooks, State, Context API' },
-      { name: 'JavaScript', level: '80%', desc: 'ES6+, DOM Manipulation' },
-      { name: 'HTML & CSS', level: '90%', desc: 'Semantic layouts, Flex/Grid' },
-      { name: 'Git & GitHub', level: '85%', desc: 'Branches, PRs, Git actions' },
+      { name: 'JavaScript', desc: 'ES6+ standards, DOM manipulation, Async/Await' },
+      { name: 'HTML & CSS', desc: 'Semantic layouts, Flexbox/Grid systems, Responsive design' },
+      { name: 'Git & GitHub', desc: 'Version control workflows, Branches, Pull Requests' },
     ],
   },
 ];
@@ -40,16 +39,16 @@ const Skills = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.15 },
+      transition: { staggerChildren: 0.1 },
     },
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
+      transition: { duration: 0.5, ease: 'easeOut' },
     },
   };
 
@@ -81,19 +80,9 @@ const Skills = () => {
                   <div key={sIdx} className="skill-item">
                     <div className="skill-meta">
                       <div className="skill-name-wrapper">
-                        <CheckCircle2 size={14} className="skill-check" />
+                        <CheckCircle2 size={16} className="skill-check" />
                         <span className="skill-name">{skill.name}</span>
                       </div>
-                      <span className="skill-level">{skill.level}</span>
-                    </div>
-                    <div className="skill-track">
-                      <motion.div
-                        className="skill-bar"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: skill.level }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.3 }}
-                      />
                     </div>
                     <span className="skill-desc">{skill.desc}</span>
                   </div>
@@ -119,7 +108,7 @@ const Skills = () => {
           display: flex;
           align-items: center;
           gap: 12px;
-          margin-bottom: 24px;
+          margin-bottom: 20px;
           padding-bottom: 12px;
           border-bottom: 1px solid var(--glass-border);
         }
@@ -136,19 +125,19 @@ const Skills = () => {
         .skills-list {
           display: flex;
           flex-direction: column;
-          gap: 18px;
+          gap: 16px;
           flex-grow: 1;
         }
 
         .skill-item {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: 4px;
+          text-align: left;
         }
 
         .skill-meta {
           display: flex;
-          justify-content: space-between;
           align-items: center;
         }
 
@@ -160,41 +149,20 @@ const Skills = () => {
 
         .skill-check {
           color: var(--color-primary);
+          flex-shrink: 0;
         }
 
         .skill-name {
           font-weight: 600;
-          font-size: 0.95rem;
+          font-size: 1rem;
           color: var(--text-primary);
         }
 
-        .skill-level {
-          font-size: 0.85rem;
-          font-weight: 700;
-          color: var(--color-secondary);
-        }
-
-        .skill-track {
-          height: 6px;
-          background: rgba(255, 255, 255, 0.05);
-          border-radius: var(--radius-full);
-          overflow: hidden;
-        }
-
-        :root.light .skill-track {
-          background: rgba(0, 0, 0, 0.04);
-        }
-
-        .skill-bar {
-          height: 100%;
-          background: var(--gradient-accent);
-          border-radius: var(--radius-full);
-        }
-
         .skill-desc {
-          font-size: 0.75rem;
-          color: var(--text-muted);
-          margin-left: 22px;
+          font-size: 0.8rem;
+          color: var(--text-secondary);
+          margin-left: 24px;
+          line-height: 1.4;
         }
       `}</style>
     </section>

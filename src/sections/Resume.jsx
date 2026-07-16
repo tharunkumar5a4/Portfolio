@@ -92,7 +92,6 @@ const Resume = () => {
                     <span>MySQL</span>
                     <span>SQL</span>
                     <span>Data Structures</span>
-                    <span>React</span>
                     <span>JavaScript</span>
                     <span>Git / GitHub</span>
                     <span>Cloud Computing</span>
